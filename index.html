@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noblex Smart</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Noblex Smart 2.0</title>
 
 <style>
 * {
@@ -13,68 +14,121 @@
 
 body {
   margin: 0;
+  padding: 0;
   background: #101522;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 25px;
-  background: #18243a;
+  background: #19253a;
+  padding: 22px;
   text-align: center;
+  border-bottom: 2px solid #263b59;
 }
 
 h1 {
   margin: 0;
-  font-size: 32px;
-  color: #40c4ff;
+  color: #35bfff;
+  font-size: 34px;
 }
 
 header p {
+  margin: 8px 0 0;
   color: #bbb;
-  margin-bottom: 0;
+  font-size: 15px;
 }
 
-main {
-  padding: 25px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.app {
-  background: #202d44;
-  border: 3px solid transparent;
-  border-radius: 12px;
-  padding: 25px 10px;
+.container {
+  padding: 20px;
   text-align: center;
+}
+
+.search {
+  width: 90%;
+  max-width: 650px;
+  margin: 10px auto 25px;
+}
+
+.search input {
+  width: 75%;
+  padding: 15px;
+  font-size: 19px;
+  border: 2px solid #526783;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+}
+
+.search button {
+  padding: 15px;
+  font-size: 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #168bd0;
   color: white;
-  text-decoration: none;
-  font-size: 21px;
   cursor: pointer;
 }
 
-.app:focus, .app:hover {
+h2 {
+  text-align: left;
+  font-size: 21px;
+  margin: 20px 5px;
+  color: #ddd;
+}
+
+.apps {
+  text-align: center;
+  width: 100%;
+}
+
+.app {
+  display: inline-block;
+  vertical-align: top;
+  width: 29%;
+  min-height: 125px;
+  margin: 1%;
+  padding: 18px 5px;
+  background: #202e45;
+  border: 3px solid #30435f;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.app:focus, .app.selected {
   outline: none;
-  border-color: #40c4ff;
-  background: #304665;
+  border: 3px solid #38c4ff;
+  background: #304d70;
 }
 
 .emoji {
   display: block;
-  font-size: 42px;
-  margin-bottom: 12px;
+  font-size: 39px;
+  margin-bottom: 10px;
+}
+
+.info {
+  margin-top: 25px;
+  padding: 15px;
+  background: #19253a;
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 14px;
 }
 
 footer {
   text-align: center;
-  color: #888;
   padding: 20px;
+  color: #777;
+  font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  main {
-    grid-template-columns: repeat(2, 1fr);
+@media screen and (max-width: 600px) {
+  .app {
+    width: 45%;
   }
 }
 </style>
@@ -84,44 +138,155 @@ footer {
 
 <header>
   <h1>NOBLEX SMART</h1>
-  <p>Tu centro de entretenimiento</p>
+  <p>Tu entretenimiento en un solo lugar</p>
 </header>
 
-<main>
-  <a class="app" href="https://www.google.com/">
-    <span class="emoji">🔎</span>
-    Google
-  </a>
+<div class="container">
 
-  <a class="app" href="https://www.youtube.com/tv">
-    <span class="emoji">▶️</span>
-    YouTube
-  </a>
+  <form class="search" id="searchForm">
+    <input type="text" id="searchText"
+      placeholder="Buscar en Google...">
+    <button type="submit">BUSCAR</button>
+  </form>
 
-  <a class="app" href="https://www.flow.com.ar/">
-    <span class="emoji">📺</span>
-    Flow
-  </a>
+  <h2>Aplicaciones</h2>
 
-  <a class="app" href="https://www.netflix.com/">
-    <span class="emoji">🎬</span>
-    Netflix
-  </a>
+  <div class="apps" id="apps">
 
-  <a class="app" href="https://www.wikipedia.org/">
-    <span class="emoji">🌎</span>
-    Wikipedia
-  </a>
+    <a class="app" href="https://www.youtube.com/">
+      <span class="emoji">&#9654;</span>
+      YouTube
+    </a>
 
-  <a class="app" href="https://www.google.com/search?q=clima">
-    <span class="emoji">☀️</span>
-    Clima
-  </a>
-</main>
+    <a class="app" href="https://www.netflix.com/">
+      <span class="emoji">&#127916;</span>
+      Netflix
+    </a>
+
+    <a class="app" href="https://www.flow.com.ar/">
+      <span class="emoji">&#128250;</span>
+      Flow
+    </a>
+
+    <a class="app" href="https://www.google.com/">
+      <span class="emoji">&#128269;</span>
+      Google
+    </a>
+
+    <a class="app" href="https://www.wikipedia.org/">
+      <span class="emoji">&#127760;</span>
+      Wikipedia
+    </a>
+
+    <a class="app" href="https://www.google.com/search?q=noticias">
+      <span class="emoji">&#128240;</span>
+      Noticias
+    </a>
+
+  </div>
+
+  <div class="info">
+    Utilizá las flechas del control remoto para navegar.<br>
+    Presioná OK para seleccionar una aplicación.
+  </div>
+
+</div>
 
 <footer>
-  NOBLEX SMART - Version 1.0
+  NOBLEX SMART 2.0
 </footer>
+
+<script type="text/javascript">
+
+var apps = [];
+var selected = 0;
+
+function cargarApps() {
+  var elementos = document.getElementById("apps")
+    .getElementsByTagName("a");
+
+  apps = [];
+
+  for (var i = 0; i < elementos.length; i++) {
+    apps.push(elementos[i]);
+  }
+
+  seleccionar(0);
+}
+
+function seleccionar(index) {
+  if (apps.length === 0) return;
+
+  if (index < 0) index = 0;
+  if (index >= apps.length) index = apps.length - 1;
+
+  selected = index;
+
+  for (var i = 0; i < apps.length; i++) {
+    apps[i].className = "app";
+  }
+
+  apps[selected].className = "app selected";
+
+  try {
+    apps[selected].focus();
+  } catch(e) {}
+}
+
+document.onkeydown = function(e) {
+
+  e = e || window.event;
+
+  var key = e.keyCode;
+
+  if (key === 37) {
+    seleccionar(selected - 1);
+    return false;
+  }
+
+  if (key === 39) {
+    seleccionar(selected + 1);
+    return false;
+  }
+
+  if (key === 38) {
+    seleccionar(selected - 3);
+    return false;
+  }
+
+  if (key === 40) {
+    seleccionar(selected + 3);
+    return false;
+  }
+
+  if (key === 13) {
+    if (apps.length > 0) {
+      window.location.href = apps[selected].href;
+    }
+    return false;
+  }
+
+  return true;
+};
+
+document.getElementById("searchForm").onsubmit =
+function() {
+  var q = document.getElementById("searchText").value;
+
+  if (q.length > 0) {
+    window.location.href =
+      "https://www.google.com/search?q=" +
+      encodeURIComponent(q);
+  }
+
+  return false;
+};
+
+window.onload = function() {
+  cargarApps();
+};
+
+</script>
 
 </body>
 </html>
