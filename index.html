@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noblex Smart</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px;
+  background: #18243a;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #40c4ff;
+}
+
+header p {
+  color: #bbb;
+  margin-bottom: 0;
+}
+
+main {
+  padding: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.app {
+  background: #202d44;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  padding: 25px 10px;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.app:focus, .app:hover {
+  outline: none;
+  border-color: #40c4ff;
+  background: #304665;
+}
+
+.emoji {
+  display: block;
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NOBLEX SMART</h1>
+  <p>Tu centro de entretenimiento</p>
+</header>
+
+<main>
+  <a class="app" href="https://www.google.com/">
+    <span class="emoji">🔎</span>
+    Google
+  </a>
+
+  <a class="app" href="https://www.youtube.com/tv">
+    <span class="emoji">▶️</span>
+    YouTube
+  </a>
+
+  <a class="app" href="https://www.flow.com.ar/">
+    <span class="emoji">📺</span>
+    Flow
+  </a>
+
+  <a class="app" href="https://www.netflix.com/">
+    <span class="emoji">🎬</span>
+    Netflix
+  </a>
+
+  <a class="app" href="https://www.wikipedia.org/">
+    <span class="emoji">🌎</span>
+    Wikipedia
+  </a>
+
+  <a class="app" href="https://www.google.com/search?q=clima">
+    <span class="emoji">☀️</span>
+    Clima
+  </a>
+</main>
+
+<footer>
+  NOBLEX SMART - Version 1.0
+</footer>
+
+</body>
+</html>
